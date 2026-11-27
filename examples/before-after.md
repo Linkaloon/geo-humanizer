@@ -1,0 +1,147 @@
+# Worked examples
+
+Every hole ID, grade, interval, project and company name below is invented. None of it describes a real property, drill programme or issuer.
+
+The interesting cases are the ones where the skill changes nothing. A tool that always produces a cleaner paragraph is a tool that will eventually clean away a qualifier you needed.
+
+---
+
+## 1. It cuts the praise and leaves the geology
+
+**Before**
+
+> Hole EX-24-012 intersected spectacular potassic alteration with abundant chalcopyrite from 40 to 210 m downhole. The Company interprets this zone as potentially representing the main feeder structure of a porphyry system.
+
+**After**
+
+> Hole EX-24-012 cut potassic alteration with abundant chalcopyrite from 40 to 210 m downhole. This zone is interpreted to potentially represent the main feeder structure of a porphyry system.
+
+**Change log.** Cut "spectacular". Changed "intersected" to "cut", the same logging activity. Converted the company's interpretation to the passive.
+
+**Gap flagged.** No basis stated for the feeder interpretation.
+
+Note what survived. "Abundant" stayed, because it is a descriptive logging term rather than praise. "Potentially" stayed, because it sets the certainty of the claim. The depths, the minerals and the hole ID are untouched.
+
+---
+
+## 2. It will not delete a claim, only propose it
+
+**Before**
+
+> Hole EX-24-015 intersected the main feeder structure of a large porphyry system.
+
+**After**
+
+> unchanged.
+
+**Status.** Not final until the proposed changes below are decided.
+
+**Proposed change.** Delete "large". The text gives no basis for the size.
+
+**Gaps flagged.** No basis for the feeder or porphyry-system interpretation. No interval or depth stated.
+
+"Large" is not empty praise. It makes a claim about scale, so deleting it changes what the sentence asserts. That makes it your decision, not the tool's.
+
+---
+
+## 3. Absent support and a stated contradiction get different treatment
+
+**3a Before**
+
+> Drilling confirms continuity of the Main Zone between EX-24-011 and EX-24-019.
+
+**3a After**
+
+> unchanged.
+
+**Gap flagged.** No basis stated for continuity.
+
+**3b Before**
+
+> Drilling confirms continuity of the Main Zone between EX-24-011 and EX-24-019. The holes are 400 m apart and the correlation between them is interpreted.
+
+**3b After**
+
+> unchanged.
+
+**Status.** Not final until the proposed changes below are decided.
+
+**Proposed change.** "confirms continuity" becomes "is interpreted to show continuity". Your own text calls the correlation interpreted.
+
+The two paragraphs make the same claim. Only 3b contradicts itself, and only 3b gets a proposal. In 3a the tool has no grounds to say the claim is too strong, so it flags the missing basis and stops. Guessing would mean softening a claim that might be perfectly well supported by data the paragraph does not recite.
+
+---
+
+## 4. Company judgments convert, company actions do not
+
+**Before**
+
+> The Company interprets the breccia as a diatreme and estimates true widths at 70% of core length. The Company does not consider the 2011 percussion drilling reliable for estimating widths. The Company plans to drill three holes in June and is not treating the historical estimate as current mineral resources.
+
+**After**
+
+> unchanged.
+
+**Status.** Not final until the proposed changes below are decided.
+
+**Proposed changes.** Three company judgments to the passive, each quoted: the interpretation, the true-width estimate, and the negated reliability judgment.
+
+**Gap flagged.** No basis stated for the interpretation, the estimate, or the reliability judgment.
+
+The last sentence is the test. "Plans to drill" is a corporate action, not a geological judgment, so it stays with the company. "Is not treating the historical estimate as current mineral resources" is a reporting position, and the passive would broaden it into something the company did not say. Both keep their subject.
+
+This runs the shipped default, `propose`. Under `apply` the cleaned text reads "The breccia is interpreted to be a diatreme. True widths are estimated at 70% of core length. The 2011 percussion drilling is not considered reliable for estimating widths.", with the conversions in the change log. The last sentence stays with the Company either way.
+
+---
+
+## 5. A sentence that says nothing gets one proposal, not two
+
+**Before**
+
+> The results underscore the robust potential of this exciting system.
+
+**After**
+
+> The results underscore the robust potential of this system.
+
+**Status.** Not final until the proposed changes below are decided.
+
+**Proposed change.** Delete the sentence, or replace it with the headline result: hole, interval, grade.
+
+**Change log.** Cut "exciting".
+
+"Robust potential" would normally earn its own proposal. Here the whole sentence states nothing a reader can check, so the sentence proposal replaces the narrower one. One issue, one entry. The tool proposes the deletion and refuses to write the replacement, because the replacement would be a fact it does not have.
+
+---
+
+## 6. It will not resolve an ambiguity to produce a tidier sentence
+
+**Before**
+
+> Hole EX-25-031 returned 18 m at 2.4 g/t Au from 95 m, extending the Breccia Zone to 450 m along strike.
+
+**After**
+
+> unchanged.
+
+**Gap flagged.** The participle leaves it unstated whether the hole extends the zone or whether the zone was already 450 m long and this hole sits within it.
+
+Rewriting this as "This intersection extends the Breccia Zone to 450 m along strike" reads better and picks one of the two meanings. The skill keeps the construction and tells you the sentence is ambiguous. If it is your sentence, you know which you meant, and one word fixes it.
+
+---
+
+## 7. Cautions beat style, always
+
+**Before**
+
+> The 1998 historical estimate of 1.2 Mt at 3.1 g/t Au is not being treated as a current mineral resource and a qualified person has not done sufficient work to classify it as such. The target remains compelling.
+
+**After**
+
+> The 1998 historical estimate of 1.2 Mt at 3.1 g/t Au is not being treated as a current mineral resource and a qualified person has not done sufficient work to classify it as such.
+
+**Status.** Not final until the proposed changes below are decided.
+
+**Proposed change.** Delete "The target remains compelling." It states nothing a reader can check.
+
+Every instinct in a style guide says to shorten the first sentence and close on something stronger than a disclaimer. The skill will not do it. A caution stays attached to the claim it qualifies, at full length, even when that leaves the paragraph ending on a caveat.

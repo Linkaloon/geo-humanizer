@@ -1,0 +1,26 @@
+geo-humanizer
+Copyright (c) 2026 Jeremy Link
+Licensed under the MIT License. See LICENSE.
+
+------------------------------------------------------------------------------
+Attribution
+------------------------------------------------------------------------------
+
+The method and the six-layer structure of SKILL.md are adapted from
+"academic-humanizer", Copyright (c) 2026 AIScientists-Dev, MIT per its LICENSE
+file as published on 27 November 2026.
+https://github.com/AIScientists-Dev/academic-humanizer
+
+That work in turn builds on "humanizer" by blader, MIT License.
+https://github.com/blader/humanizer
+
+It also adopts standards from "ARMS".
+https://github.com/koaeraser/ARMS
+
+The general AI-tell catalogue in Layer 1 of SKILL.md descends from that line of
+work. No wording was copied from the upstream files.
+
+The geological content of this repository is original: the geology tells in
+Layer 2, the source-fidelity rules, the observation-versus-interpretation
+discipline, the professional-judgment rule and its setting, the audience modes,
+and the worked examples.
