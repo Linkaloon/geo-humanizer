@@ -102,15 +102,17 @@ This runs the shipped default, `propose`. Under `apply` the cleaned text reads "
 
 **After**
 
-> The results underscore the robust potential of this system.
+> unchanged.
 
 **Status.** Not final until the proposed changes below are decided.
 
 **Proposed change.** Delete the sentence, or replace it with the headline result: hole, interval, grade.
 
-**Change log.** Cut "exciting".
+**Change log.** No edits.
 
-"Robust potential" would normally earn its own proposal. Here the whole sentence states nothing a reader can check, so the sentence proposal replaces the narrower one. One issue, one entry. The tool proposes the deletion and refuses to write the replacement, because the replacement would be a fact it does not have.
+"Robust potential" and "exciting" would each earn their own treatment in another sentence. Here the whole sentence states nothing a reader can check, so the sentence proposal replaces every narrower one. One issue, one entry.
+
+Note what it does not do. It does not quietly cut "exciting" first. That would soften the claim in the cleaned text before you had decided anything, and it would split one issue into a routine edit plus a partial proposal. It proposes the deletion and refuses to write the replacement, because the replacement would be a fact it does not have.
 
 ---
 

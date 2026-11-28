@@ -4,7 +4,7 @@ Clean up AI-assisted geological writing without changing what it claims.
 
 Give it a geology paragraph and it comes back clearer, with observation kept apart from interpretation, terminology used consistently, and every claim's certainty and scope intact. It will not touch a number, a unit, an interval, a grade, a coordinate, a sample or hole ID, a mineral or rock name, or a citation. Where a better sentence would need a fact the text does not supply, it flags the gap instead of filling it.
 
-Version 0.3.0. One file, `SKILL.md`, under 300 lines of plain English. No code and no dependencies.
+Version 0.3.1. One file, `SKILL.md`, under 300 lines of plain English. No code and no dependencies.
 
 ## What it does to a paragraph
 
@@ -45,16 +45,17 @@ If you supply a sample of your own writing, it reads it and matches your rhythm 
 
 ## What you get back
 
-Six sections, in this order:
+Seven sections, in this order:
 
 1. **Cleaned text**, with routine edits applied and nothing else in it.
-2. **Proposed changes for approval**, numbered, each with the quoted span and the reason. None of these are applied to the cleaned text. You decide.
-3. **Gaps flagged**, ordered by what matters most to technical clarity: missing bases, missing depths and orientations, ambiguous references, and any conflict between your text and the supporting material you gave it.
-4. **Optional definitions**, only where it is certain of a standard general meaning, and never for a regulatory term.
-5. **Change log**, one plain line per kind of edit actually made.
-6. **Fidelity line**, confirming it compared your text and the cleaned text word by word.
+2. **Status line**, only when a proposal is pending, so you never mistake a draft for a finished one.
+3. **Proposed changes for approval**, numbered, each with the quoted span and the reason. None of these are applied to the cleaned text. You decide.
+4. **Gaps flagged**, ordered by what matters most to technical clarity: missing bases, missing depths and orientations, ambiguous references, and any conflict between your text and the supporting material you gave it.
+5. **Optional definitions**, only where it is certain of a standard general meaning, and never for a regulatory term.
+6. **Change log**, one plain line per kind of edit actually made.
+7. **Fidelity line**, confirming it compared your text and the cleaned text word by word.
 
-The split between 1 and 2 is the point of the whole thing. Wording changes get applied. Anything that touches a claim gets proposed and waits for you. With the default setting there are no exceptions to that.
+The split between 1 and 3 is the point of the whole thing. Wording changes get applied. Anything that touches a claim gets proposed and waits for you. With the default setting there are no exceptions to that.
 
 ## The one setting
 
@@ -88,7 +89,7 @@ Every hole ID, grade, interval, project and company name in `SKILL.md` and in th
 
 ## How it was built
 
-Developed across five evaluation rounds, from 0.1.0 to 0.2.4. Each round ran the skill over a set of geology cases, scored the output against the rules, and fed the failures back into the wording. Most of the Source fidelity section exists because an earlier version got something wrong. Versions 0.2.5 and 0.3.0 are narrow fixes made after that programme.
+Developed across five evaluation rounds, from 0.1.0 to 0.2.4. Each round ran the skill over a set of geology cases, scored the output against the rules, and fed the failures back into the wording. Most of the Source fidelity section exists because an earlier version got something wrong. Versions 0.2.5 and 0.3.0 were narrow fixes made after that programme. 0.3.1 was evaluated again on the judgment-conversion cases, which is where the current default comes from.
 
 ## Attribution
 

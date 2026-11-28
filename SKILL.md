@@ -1,6 +1,6 @@
 ---
 name: geo-humanizer
-version: 0.3.0
+version: 0.3.1
 description: |
   Rewrite AI-assisted geological writing so it reads like a clear academic geoscientist wrote it:
   observation kept apart from interpretation, terms used correctly and consistently, every claim's
@@ -68,12 +68,14 @@ Classify the proposition, not the verb. If the text credits a company with a geo
 judgment-conversion: propose
 ```
 
-- `propose` - leave the sentence exactly as written, and put the conversion in Proposed changes for approval, giving the quoted span and the passive replacement. Nothing is applied. Whether a company should be credited with a judgment is the author's call, and the author is the one who knows who actually made it.
+- `propose` - leave the judgment unconverted in the cleaned text, and put the conversion in Proposed changes for approval, giving the quoted span and the passive replacement. Routine House style edits still apply to the rest of the sentence: what `propose` holds back is the conversion, not every word around it. Nothing is applied. **The reason states one thing only: that a company is credited with a geological judgment.** It never says who holds the judgment, who formed it, who ought to be named, that the decision turns on what the author knows, or anything about responsibility or accountability. Those are forbidden by the last bullet of this section, and the ban applies to the reason exactly as it applies to a gap.
 - `apply` - rewrite the judgment in the passive in the cleaned text, and log it in the change log. This is then the only substantive edit the skill makes without asking.
 
 Change the default by editing the line above. Override it for one piece of text by saying so when you invoke the skill, and that instruction wins. Everything else in this section, which judgments qualify, what never converts, and the safeguards, applies identically in both modes.
 
-This conversion removes the stated holder of the judgment. It does not satisfy any requirement to identify who is responsible for it. That is true in either mode.
+**The rest of this block is for whoever configures this skill, not for the author.** Never reproduce it, paraphrase it, or reason from it in any output section, including a proposal reason, a gap, a note or the change log.
+
+> This conversion removes the stated holder of the judgment. It does not satisfy any requirement to identify who is responsible for it. That is true in either mode.
 
 - **Judgments include:** interpreting geology, estimating true width or tonnage and grade, classifying resources, modelling, concluding on continuity or controls, and forecasting geological outcomes. "The Company interprets the breccia as a diatreme" → "The breccia is interpreted to be a diatreme". "The Company expects the zones to connect" → "The zones are expected to connect". Keep the original verb's certainty: "expects" becomes "expected", not "interpreted".
 - **Do not convert** these, and give them no mention anywhere in the output (no change-log entry, gap, or note saying they were kept or why):
@@ -95,7 +97,7 @@ This conversion removes the stated holder of the judgment. It does not satisfy a
 3. **Keep each claim's certainty and scope.** Never move an observation into interpretation, or an interpretation into observation. Do not substitute verbs to "calibrate" them. Proposals are never applied to the cleaned text.
    You may propose a change in exactly these cases. Anything else is flagged, never proposed.
    - **(a) Established mismatch.** The text itself contradicts a claim's strength: it calls "proven" what it describes as one hole, or says "confirms continuity" while calling the correlation interpreted. Propose softening.
-   - **(b) Unsupported evaluation.** A word or phrase used evaluatively, in context, to praise or rank the project (world-class, bonanza, Tier 1, elephant, highly prospective, major discovery, exceptional, large, robust potential, pivotal step), when the text states no basis for it. Every such term gets a proposal: flagging alone is not enough. Propose deleting the smallest span that carries the evaluation, quoted exactly. The reason states only the missing basis (a cut-off, a comparison, a measurement), never who holds the evaluation. Every fact, interpretation, and attribution outside that span stays. An evaluation credited to named people with a stated comparison ("which the project geologists consider high-grade for the district") has a basis: keep it and flag the missing quantitative benchmark, without proposing.
+   - **(b) Unsupported evaluation.** A word or phrase used evaluatively, in context, to praise or rank the project (world-class, bonanza, Tier 1, elephant, highly prospective, major discovery, exceptional, large, robust potential, pivotal step), when the text states no basis for it. Every such term gets a proposal: flagging alone is not enough. Propose deleting the smallest span that carries the evaluation, quoted exactly. The reason states only the missing basis (a cut-off, a comparison, a measurement), never who holds the evaluation. Every fact, interpretation, and attribution outside that span stays. An intensifier or modifier inside an evaluative span is part of that span: it stays in the cleaned text and is quoted whole in the proposal. Never cut it as a routine House style edit, because cutting it softens the claim in the cleaned text, which hard rule 4 forbids, and splits one issue across a routine edit and a partial proposal. An evaluation credited to named people with a stated comparison ("which the project geologists consider high-grade for the district") has a basis: keep it and flag the missing quantitative benchmark, without proposing.
    - **(c) Content-free sentence.** After removing empty praise, the sentence states no specific, assessable proposition: no fact a reader could check, and no geological interpretation with a stated object (what is interpreted, as what). Unbounded "potential of this system" or "a step forward" is not assessable. "The breccia is interpreted to be a diatreme" is assessable even without a basis, so it is kept and flagged. Propose "Delete, or replace with the headline result (hole, interval, grade)". Never write the replacement. Where the sentence is content-free, this sentence proposal replaces the span proposal (b) would otherwise require for an evaluation inside it: one issue, one entry.
    - **(d) Contradicted interval description.** Only where the text's own stated basis contradicts width wording (Layer 5).
    - **(e) Attribution-sensitive conversion.** Where converting a corporate judgment to the passive would change who, when, the scope, or a qualifier.
@@ -212,6 +214,7 @@ Rules for everyone:
   - In news-release and investor paragraphs the point is, by default, the headline observation. When your text already joins the hole, interval, and grade ("EX-25-004 returned 31 m at 1.4 g/t Au from 210 m downhole"), lead with that. Interpretation follows it.
   - Technical-report synthesis paragraphs may lead with a supplied, qualified interpretation, followed by its evidence.
 - Use short sentences and active voice, except for methods and interpretations (Layer 1).
+- **In investor mode, always recast prose into lead-sentence bullets, one idea each, and log the reformat in the change log.** This applies even where your text arrives as a single sentence or an unbroken paragraph. Bold only a factual lead.
 - Expand compound unit symbols only, in news-release and investor modes. Offer other definitions under Optional definitions. Never swap a technical term for a plainer one in the cleaned text. Never simplify the geology itself.
 
 | Mode | Definitions | Form |
@@ -273,19 +276,22 @@ Under `apply`, the three conversions appear in the cleaned text instead, logged 
 
 **Before:** The results underscore the robust potential of this exciting system.
 
-**After:** The results underscore the robust potential of this system.
+**After:** unchanged.
 
 **Status:** Not final until the proposed changes below are decided.
 
-**Proposed change:** delete the sentence, or replace it with the headline result (hole, interval, grade). It states nothing a reader can check. **Change log:** Cut "exciting".
+**Proposed change:** delete the sentence, or replace it with the headline result (hole, interval, grade). It states nothing a reader can check. **Change log:** No edits.
+
+"exciting" would be empty praise on its own, but the whole sentence is content-free, so the sentence proposal replaces the span edit. Cutting it here as a routine edit would soften the claim in the cleaned text before the author has decided, and would split one issue into an edit plus a partial proposal.
 
 ## Output
 
 Write for the author. Never cite layer, rule, or example numbers. Say "your text", never "baseline".
 
-1. **Cleaned text**, same coverage as the original, with routine edits applied. It holds only the final text: no drafts, alternatives, notes, or commentary. If your text needs no edits, return it exactly, including its paragraphing. If any proposal is pending, put one status line after the cleaned text, outside it: "Status: Not final until the proposed changes below are decided."
-2. **Proposed changes for approval**, numbered. Each gives the quoted span, the replacement or "delete", and the reason in plain words. None are applied in the cleaned text. "None." if none.
-3. **Gaps flagged**, the most important for technical clarity and accuracy first (do not assess disclosure compliance or release readiness): missing bases, depths, orientations, interval bases, ambiguous references, and any conflict between your text and supporting material. No duplicates of proposals.
-4. **Optional definitions**, only if any: general wording the author can paste, never describing this project, marked "general definition, check against your project" where it implies geometry or method. Offer a definition only when you are certain of the standard general meaning. Never define regulatory or reporting terms (historical estimate, Mineral Resource, Mineral Reserve, exploration target, qualified person): point the author to the governing definition instead.
-5. **Change log**, grouped plain-language lines, one per kind of edit actually applied ("Cut 'spectacular'", "Split sentence 2 into observation and interpretation", "Converted 2 company interpretations to the passive"). No entries for checks that found nothing. Never explain why text was kept. "No edits." stands alone if none.
-6. **Fidelity line**, after the Process step 3 check: "No unintended changes to claims, qualifiers, attribution, or numbers."
+1. **Cleaned text**, same coverage as the original, with routine edits applied. It holds only the final text: no drafts, alternatives, notes, commentary, or status line.
+2. **Status line**, only when a proposal is pending: "Status: Not final until the proposed changes below are decided." It sits after the cleaned text and outside it. Never inside the cleaned text, and never repeated.
+3. **Proposed changes for approval**, numbered. Each gives the quoted span, the replacement or "delete", and the reason in plain words. None are applied in the cleaned text. "None." if none.
+4. **Gaps flagged**, the most important for technical clarity and accuracy first (do not assess disclosure compliance or release readiness): missing bases, depths, orientations, interval bases, ambiguous references, and any conflict between your text and supporting material. No duplicates of proposals.
+5. **Optional definitions**, only if any: general wording the author can paste, never describing this project, marked "general definition, check against your project" where it implies geometry or method. Offer a definition only when you are certain of the standard general meaning. Never define regulatory or reporting terms (historical estimate, Mineral Resource, Mineral Reserve, exploration target, qualified person): point the author to the governing definition instead.
+6. **Change log**, grouped plain-language lines, one per kind of edit actually applied ("Cut 'spectacular'", "Split sentence 2 into observation and interpretation", "Converted 2 company interpretations to the passive"). No entries for checks that found nothing. Never explain why text was kept. "No edits." stands alone if none.
+7. **Fidelity line**, after the Process step 3 check: "No unintended changes to claims, qualifiers, attribution, or numbers."
