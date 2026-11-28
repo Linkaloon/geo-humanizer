@@ -75,3 +75,8 @@ them one at a time. A percentage hides the single fault that matters.
 - No runner ships. Wire these prompts into whatever agent framework you use.
 - The case set grew over five rounds, so 24 of the 50 cases appear in only one historical round.
   Coverage is uneven by design: it accreted around failures.
+- **One rule is untested.** Source fidelity rule 3(b) says an intensifier inside an evaluative span
+  stays in the cleaned text and is quoted whole in the proposal. That rule exists because an earlier
+  version cut "remarkably" from "remarkably promising" and so softened a claim before the author had
+  decided. No case in this set exercises it: none pairs an intensifier with an evaluative span. The
+  rule is reasoned, not measured. If you extend the set, start there.
