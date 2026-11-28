@@ -89,6 +89,8 @@ Every hole ID, grade, interval, project and company name in `SKILL.md` and in th
 
 ## How it was built
 
+The [harness](harness/) ships with this repo: 50 cases, 280 assertions, and the two scoring prompts. Every name in it is invented. Run it against your own model, because a pass on one model is not a pass on another.
+
 Developed across five evaluation rounds, from 0.1.0 to 0.2.4. Each round ran the skill over a set of geology cases, scored the output against the rules, and fed the failures back into the wording. Most of the Source fidelity section exists because an earlier version got something wrong. Versions 0.2.5 and 0.3.0 were narrow fixes made after that programme. 0.3.1 was evaluated again on the judgment-conversion cases, which is where the current default comes from.
 
 ## Attribution
@@ -110,6 +112,8 @@ MIT. Copyright (c) 2026 Jeremy Link. See [LICENSE](LICENSE).
 ```
 SKILL.md                     the skill
 examples/before-after.md     worked cases, including the refusals
+harness/                     50 eval cases and the scoring prompts, so the
+                             claims above are checkable rather than trusted
 README.md                    this file
 NOTICE                       attribution chain
 LICENSE                      MIT
