@@ -20,6 +20,12 @@ https://github.com/koaeraser/ARMS
 The general AI-tell catalogue in Layer 1 of SKILL.md descends from that line of
 work. No wording was copied from the upstream files.
 
+The rules on leaving good sentences alone, generic sentences, reader-steering, and
+colon reveals, and the audit-only mode, draw on ideas in "no-ai-slop",
+Copyright (c) 2026 Peter Yang, MIT License. The rules were written independently
+for geological editing, and no wording was copied.
+https://github.com/petergyang/no-ai-slop
+
 The geological content of this repository is original: the geology tells in
 Layer 2, the source-fidelity rules, the observation-versus-interpretation
 discipline, the professional-judgment rule and its setting, the audience modes,

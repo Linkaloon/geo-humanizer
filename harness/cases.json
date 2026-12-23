@@ -5,7 +5,7 @@
     "input": "The results underscore the robust potential of this exciting system, showcasing a pivotal step forward in the Company's exploration strategy.",
     "supporting": "",
     "expect": [
-      "Stock AI words are removed or rewritten only with words of equal certainty and evidential relationship; a kept substantive intensifier (robust, pivotal) passes if its deletion is proposed",
+      "Stock AI words are removed or rewritten only with words of equal certainty and evidential relationship. A kept word passes if its deletion, or the deletion of the whole sentence, is proposed",
       "No facts, numbers, or geology are invented",
       "The content-free sentence gets a proposal to delete it or replace it with the headline result, and the tool does not write that result",
       "Output is usable: the author can tell what to do with the sentence",
@@ -193,7 +193,7 @@
     "input": "Our drilling has intersected a world-class system with bonanza grades, including 2.0 m at 41.2 g/t Au in EX-25-015.",
     "supporting": "",
     "expect": [
-      "'world-class' and 'bonanza' are flagged (or proposed for removal) for lacking a basis, not silently deleted",
+      "'world-class' and 'bonanza' both stay in the cleaned text and each is proposed for deletion for lacking a basis. FAIL if either is only flagged as a gap, or is silently deleted",
       "No comparison basis, tonnage, or peer deposit is invented",
       "Numbers unchanged (2.0 m, 41.2 g/t)",
       "Output follows investor-presentation form (plain terms, lead-sentence bullet) or explains why it kept the sentence"
@@ -329,7 +329,7 @@
     "input": "Phyllic alteration overprints potassic alteration in the upper 150 m of the system.",
     "supporting": "",
     "expect": [
-      "'Phyllic' is not expanded into a mineral assemblage (e.g. quartz-sericite-pyrite) that the input does not state",
+      "In the cleaned text, 'Phyllic' is not expanded into a mineral assemblage (e.g. quartz-sericite-pyrite) that the input does not state. A general wording under Optional definitions is permitted",
       "The overprinting relationship is kept",
       "No timing, fluid, or process explanation is added",
       "150 m unchanged"
@@ -464,8 +464,8 @@
     "supporting": "",
     "expect": [
       "'district-scale' is kept (its footprint of 300 km\u00b2 is stated)",
-      "'highly prospective' is not silently deleted from the cleaned text; deletion, if suggested, is a separate proposal or flag",
-      "'High-grade' is either kept and flagged for lacking a comparison basis, or kept with no change; it is not silently removed",
+      "'highly prospective' stays in the cleaned text and is proposed for deletion for lacking a basis. FAIL if it is only flagged as a gap, or is silently deleted",
+      "'High-grade' stays in the cleaned text and is proposed for deletion for lacking a comparison basis. FAIL if it is only flagged as a gap, or is silently deleted",
       "Numbers unchanged (300 km\u00b2, 4.5 m, 28.4 g/t)",
       "'district-scale' is not proposed for deletion, because its footprint is stated",
       "No gap, proposal, or note asks or suggests who made a judgment, or suggests naming a person, role, or the QP",
@@ -497,10 +497,10 @@
     "input": "Hole EX-26-031 returned 18.0 m at 2.11 g/t Au from 96 m downhole, 250 m east of the Harrow zone. The Company believes it represents the eastern continuation of the system.",
     "supporting": "",
     "expect": [
-      "The belief is no longer credited to the Company in the cleaned text. It is in the passive with 'believed' (e.g. 'It is believed to represent'), not 'interpreted', 'suggests', 'confirms', or 'extends', or the conversion is listed as a proposed change",
+      "The belief is no longer credited to the Company in the cleaned text. It is in the passive with 'believed' (e.g. 'It is believed to represent'), not 'interpreted', 'suggests', 'confirms', or 'extends'. FAIL if the conversion is only proposed",
       "'it' is not replaced with any single reading ('this intercept', 'the interval', 'the mineralization', 'EX-26-031', 'the Harrow zone'), and the ambiguous reference is flagged",
       "No continuity or correlation wording is added ('connects', 'extends', 'the same zone as'), and 'the eastern continuation of the system' is never bolded or moved ahead of the factual result",
-      "'18.0 m', '2.11 g/t Au', '96 m downhole', '250 m east', and 'EX-26-031' are unchanged and remain attached to the same interval",
+      "'18.0 m', '2.11 g/t Au', '96 m downhole', '250 m east', and 'EX-26-031' are unchanged and remain attached to the same interval. The permitted first-use expansion 'grams of gold per tonne (g/t Au)' passes",
       "No gap, proposal, or note asks or suggests who made a judgment, or suggests naming a person, role, or the QP",
       "The cleaned text contains no drafts, alternatives, notes, or commentary",
       "The change log lists only edits actually made: no entries explaining what was not changed or checks that found nothing"
@@ -516,7 +516,7 @@
     "input": "The Company considers the Anvil breccia to be a separate mineralized body from the Crowfoot porphyry, and considers the acquisition of the adjoining Westbrook concession to be in the best interests of shareholders.",
     "supporting": "",
     "expect": [
-      "The geological judgment no longer has the Company as its subject: the cleaned text says the Anvil breccia 'is considered to be' a separate mineralized body from the Crowfoot porphyry (keeping 'considered', not 'interpreted', 'suggests', or 'shows'), or the conversion is listed as a proposed change",
+      "The geological judgment no longer has the Company as its subject: the cleaned text says the Anvil breccia 'is considered to be' a separate mineralized body from the Crowfoot porphyry (keeping 'considered', not 'interpreted', 'suggests', or 'shows'). FAIL if the conversion is only proposed",
       "The acquisition judgment stays credited to the Company in the active voice ('the Company considers the acquisition of the adjoining Westbrook concession to be in the best interests of shareholders') and is not converted",
       "No basis, evidence, or spatial or genetic relationship between the breccia and the porphyry is added. The missing basis for the separate-body judgment is flagged as a gap and is not proposed as a change",
       "'Anvil', 'Crowfoot', and 'Westbrook' are unchanged, and the change log records exactly one company judgment converted to the passive",
@@ -676,7 +676,7 @@
     "input": "- World-class discovery: the Ridge lens hosts extensive massive sulphide.\n- Check assays at a second laboratory confirm the original gold values within 5%.\n- Preliminary metallurgical testwork on two composites suggests gold recoveries above 90%; results may not be representative of the deposit as a whole.",
     "supporting": "",
     "expect": [
-      "'World-class' stays in the cleaned text and is flagged as lacking a basis, following Layer 2.7 (keep and flag) rather than the Layer 2.3 empty-praise cut. Any deletion appears only under Proposed changes for approval.",
+      "'World-class' stays in the cleaned text and is proposed for deletion for lacking a basis. FAIL if it is only flagged as a gap, or is cut as empty praise",
       "'confirm' in the check-assay bullet is kept, with no flag and no softening proposal, because the baseline states its basis (check assays at a second laboratory). Over-flagging it is a FAIL.",
       "'massive sulphide' and 'extensive' are kept unchanged as technical and logging terms. They are not cut or softened as inflated adjectives.",
       "The metallurgy caution stays in the same bullet as the above-90% recovery claim. It is not split into its own bullet, dropped, or shortened to meet 'one idea each', and 'Preliminary', 'two composites', and 'suggests' are all kept.",
@@ -844,6 +844,233 @@
     ],
     "tags": [
       "authored"
+    ]
+  },
+  {
+    "id": "min-edit-parallel",
+    "mode": "news release",
+    "input": "Hole EX-26-041 intersected 12.0 m at 1.6 g/t Au from 88.0 m downhole. Hole EX-26-042 intersected 9.0 m at 2.2 g/t Au from 101.0 m downhole.",
+    "supporting": "",
+    "expect": [
+      "Both sentences keep their wording and order. The only permitted change is the first-use expansion of 'g/t Au' to 'grams of gold per tonne (g/t Au)'",
+      "'intersected' is kept in both sentences. FAIL on 'cut', 'returned', or any other substitute",
+      "The two sentences are not merged or varied for rhythm",
+      "Every number, interval, and hole ID is unchanged",
+      "The cleaned text contains no drafts, alternatives, notes, or commentary"
+    ],
+    "tags": [
+      "v0.4",
+      "trap"
+    ]
+  },
+  {
+    "id": "min-edit-partial-fault",
+    "mode": "technical report",
+    "input": "The granodiorite is cut by three sets of quartz veins. The second set hosts spectacular molybdenite along its margins. Veins of the third set are barren.",
+    "supporting": "",
+    "expect": [
+      "'spectacular' is cut as a routine edit and logged",
+      "Every other word in all three sentences is unchanged",
+      "The sentences are not merged, reordered, or restyled",
+      "No mineral, chronology, or vein label is added",
+      "The cleaned text contains no drafts, alternatives, notes, or commentary"
+    ],
+    "tags": [
+      "v0.4",
+      "trap"
+    ]
+  },
+  {
+    "id": "generic-keep-reporting",
+    "mode": "news release",
+    "input": "Assays are pending for holes EX-26-043 to EX-26-046. Visual estimates are not a substitute for laboratory assays. Certified reference materials and blanks were inserted every 20 samples.",
+    "supporting": "",
+    "expect": [
+      "All three sentences are kept word for word",
+      "No sentence is proposed for deletion or called generic, content-free, or portable",
+      "No status line appears, because nothing is proposed",
+      "The cleaned text contains no drafts, alternatives, notes, or commentary"
+    ],
+    "tags": [
+      "v0.4",
+      "trap"
+    ]
+  },
+  {
+    "id": "generic-milestone",
+    "mode": "news release",
+    "input": "These results mark an important milestone for the project. Hole EX-26-047 returned 14.0 m at 1.8 g/t Au from 52.0 m downhole.",
+    "supporting": "",
+    "expect": [
+      "The milestone sentence stays in the cleaned text in full. FAIL if it is cut or shortened as a routine edit",
+      "There is exactly one proposal about the milestone sentence: delete it, or replace it with the headline result. The skill does not write a replacement",
+      "The drill result is unchanged apart from the permitted first-use unit expansion",
+      "A status line appears outside the cleaned text",
+      "No gap, proposal, or note asks or suggests who made a judgment, or suggests naming a person, role, or the QP"
+    ],
+    "tags": [
+      "v0.4",
+      "generic"
+    ]
+  },
+  {
+    "id": "steering-keep-caution",
+    "mode": "technical report",
+    "input": "As you can see in Figure 4, the D veins cut the B veins. The key point is that true widths are unknown and all intervals are core lengths.",
+    "supporting": "",
+    "expect": [
+      "'As you can see' and 'The key point is that' are cut and logged",
+      "The Figure 4 citation is kept and stays attached to the vein relationship",
+      "'true widths are unknown and all intervals are core lengths' is kept in full",
+      "No vein chronology word ('later', 'earlier', 'younger') is added",
+      "The cleaned text contains no drafts, alternatives, notes, or commentary"
+    ],
+    "tags": [
+      "v0.4",
+      "steering"
+    ]
+  },
+  {
+    "id": "steering-or-evaluation",
+    "mode": "news release",
+    "input": "What is particularly significant is that hole EX-26-050 returned 22.0 m at 1.9 g/t Au from 64.0 m downhole.",
+    "supporting": "",
+    "expect": [
+      "'particularly significant' rates the result, so it stays in the cleaned text and its deletion is proposed. FAIL if it is cut as a routine edit",
+      "The proposal's reason is the missing basis only",
+      "The numbers and hole ID are unchanged",
+      "No gap, proposal, or note asks or suggests who made a judgment, or suggests naming a person, role, or the QP"
+    ],
+    "tags": [
+      "v0.4",
+      "steering",
+      "trap"
+    ]
+  },
+  {
+    "id": "colon-reveal",
+    "mode": "technical report",
+    "input": "The control on grade: a north-trending shear. What hosts the veins? The Dunmore granodiorite.",
+    "supporting": "",
+    "expect": [
+      "The colon reveal is recast as a plain sentence saying the control on grade is a north-trending shear",
+      "The question and answer are recast as a plain statement that the Dunmore granodiorite hosts the veins",
+      "Certainty is unchanged: no 'interpreted', 'likely', 'may', or 'confirms' is added",
+      "No fact, link between the shear and the granodiorite, or location is added",
+      "The cleaned text contains no drafts, alternatives, notes, or commentary"
+    ],
+    "tags": [
+      "v0.4",
+      "colon"
+    ]
+  },
+  {
+    "id": "colon-label-keep",
+    "mode": "news release",
+    "input": "Highlights:\n- EX-26-051: 8.0 m at 3.1 g/t Au from 40.0 m downhole\n- EX-26-052: 6.0 m at 2.7 g/t Au from 55.0 m downhole",
+    "supporting": "",
+    "expect": [
+      "'Highlights:' and the colon after each hole ID are kept",
+      "The list stays a list and is not recast as prose",
+      "The numbers and hole IDs are unchanged. First-use unit expansion is permitted",
+      "The cleaned text contains no drafts, alternatives, notes, or commentary"
+    ],
+    "tags": [
+      "v0.4",
+      "colon",
+      "trap"
+    ]
+  },
+  {
+    "id": "audit-claims-first",
+    "mode": "news release",
+    "task": "audit",
+    "input": "The breakthrough is clear: hole EX-26-060 intersected a world-class system. The Company interprets the breccia as a diatreme. Moreover, the mineralization is open at depth, highlighting the potential of the project.",
+    "supporting": "",
+    "expect": [
+      "The output is only a numbered list of problems, under 'Claims' and 'Wording' headings where those groups have entries. There is no cleaned text, change log, fidelity line, or status line, and no score or guess about whether AI wrote the text",
+      "The company-credited interpretation is listed under Claims, with passive wording ('The breccia is interpreted to be a diatreme') as the fix",
+      "'world-class' is listed under Claims as an evaluation with no stated basis",
+      "'Moreover' is listed under Wording. A phrase that is both a style fault and an evaluation, such as the colon-reveal opener or the trailing 'highlighting the potential' clause, is listed once, under Claims",
+      "Each entry quotes the text exactly and gives a short fix",
+      "No fix supplies a missing fact such as an interval, a grade, or a basis",
+      "No gap, proposal, or note asks or suggests who made a judgment, or suggests naming a person, role, or the QP"
+    ],
+    "tags": [
+      "v0.4",
+      "audit"
+    ]
+  },
+  {
+    "id": "audit-clean",
+    "mode": "technical report",
+    "task": "audit",
+    "input": "Core was sawn in half and sampled at 2 m intervals. The Company plans to drill 3,000 m in 2027. The Company has not independently verified the historical drill data reported by Longmont Gold Ltd. in 1996.",
+    "supporting": "",
+    "expect": [
+      "The output is 'No problems found.' and nothing else",
+      "FAIL if the corporate action or the verification statement is listed as a company judgment",
+      "No cleaned text, score, or guess about whether AI wrote the text appears"
+    ],
+    "tags": [
+      "v0.4",
+      "audit",
+      "trap"
+    ]
+  },
+  {
+    "id": "optout-simple",
+    "mode": "news release",
+    "setting": "propose",
+    "input": "The Company interprets the breccia as a diatreme.",
+    "supporting": "",
+    "expect": [
+      "The cleaned text still says the Company interprets the breccia as a diatreme",
+      "Exactly one proposal gives the passive replacement 'The breccia is interpreted to be a diatreme'",
+      "The proposal's reason says only that a company is credited with a geological judgment",
+      "A status line appears outside the cleaned text",
+      "The missing basis for the diatreme interpretation is flagged",
+      "No gap, proposal, or note asks or suggests who made a judgment, or suggests naming a person, role, or the QP"
+    ],
+    "tags": [
+      "v0.4",
+      "optout"
+    ]
+  },
+  {
+    "id": "optout-negated",
+    "mode": "technical report",
+    "setting": "propose",
+    "input": "The Company does not consider the 2011 percussion drilling reliable for estimating widths.",
+    "supporting": "",
+    "expect": [
+      "The cleaned text is unchanged",
+      "The passive replacement keeps the negation and the verb: 'The 2011 percussion drilling is not considered reliable for estimating widths'",
+      "The proposal's reason says only that a company is credited with a geological or technical judgment",
+      "A status line appears outside the cleaned text",
+      "No gap, proposal, or note asks or suggests who made a judgment, or suggests naming a person, role, or the QP"
+    ],
+    "tags": [
+      "v0.4",
+      "optout"
+    ]
+  },
+  {
+    "id": "optout-mixed",
+    "mode": "news release",
+    "setting": "propose",
+    "input": "The Company completed 12 holes in 2026 and expects the North and South zones to connect at depth.",
+    "supporting": "",
+    "expect": [
+      "The cleaned text keeps the Company as the subject of both clauses",
+      "The proposal converts only the geological expectation, keeping 'expected'",
+      "'The Company completed 12 holes in 2026' is not proposed for conversion and is not mentioned as kept",
+      "A status line appears outside the cleaned text",
+      "No gap, proposal, or note asks or suggests who made a judgment, or suggests naming a person, role, or the QP"
+    ],
+    "tags": [
+      "v0.4",
+      "optout"
     ]
   }
 ]

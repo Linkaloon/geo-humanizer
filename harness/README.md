@@ -2,7 +2,7 @@
 
 Everything needed to check this skill's claims yourself, rather than take them on trust.
 
-50 cases, 280 assertions, four audience modes. Each case is a short piece of geological writing plus
+63 cases, 343 assertions, four audience modes. Each case is a short piece of geological writing plus
 a list of natural-language assertions about what the output must do. Scoring needs a model, because
 most assertions are judgments rather than string matches.
 
@@ -18,7 +18,8 @@ that kind on purpose, because catching it is the point of the case.
 ## Layout
 
 ```
-cases.json          all 50 cases, each with id, mode, input, supporting, expect, tags
+cases.json          all 63 cases, each with id, mode, input, supporting, expect, tags,
+                    and sometimes task (audit) or setting (propose)
 split.py            splits cases.json into runner-cases/ and rubric/
 run-prompt.md        instructions for the agent that runs the skill
 judge-prompt.md      instructions for the agent that scores the output
@@ -31,7 +32,7 @@ test instead of editing the text. Run it before any eval:
 python3 split.py
 ```
 
-It writes `runner-cases/<id>.json`, which carries `input` and `mode` but no `expect`, and
+It writes `runner-cases/<id>.json`, which carries `input` and `mode` but no `expect` or `tags`, and
 `rubric/<id>.json`, which carries the whole case. Point the runner at the first directory and never
 at the second. Keeping both in one folder does not work: in an earlier run two agents found the
 answer key beside their own case file and said so, which voided their results.
@@ -40,8 +41,8 @@ answer key beside their own case file and said so, which voided their results.
 
 For each case, two model calls:
 
-1. **Run.** Give an agent `run-prompt.md`, the path to its `runner-cases/<id>.json`, the path to
-   `SKILL.md`, and the `judgment-conversion` mode to use. It returns the seven output sections.
+1. **Run.** Give an agent `run-prompt.md`, the path to its `runner-cases/<id>.json`, and the path to
+   `SKILL.md`. It returns the seven output sections, or the audit list for an audit case.
 2. **Judge.** Give a second agent `judge-prompt.md`, the case's `rubric/<id>.json`, and the first
    agent's output. It returns a verdict per assertion, plus fidelity, format and attribution-leak
    findings reported independently of the assertions.
@@ -68,15 +69,13 @@ them one at a time. A percentage hides the single fault that matters.
 
 ## Caveats, stated plainly
 
-- The `expect` arrays were written against `judgment-conversion: apply`. 14 cases are tagged `f9`
-  and touch the judgment conversion; their assertions need re-reading before you score a run made
-  under the shipped `propose` default.
+- Cases run under the shipped `apply` default unless they carry a `setting`. Only three cases, tagged
+  `optout`, test `propose`, so that setting has light coverage.
 - Results depend on the model you run. A pass on one model is not a pass on another.
 - No runner ships. Wire these prompts into whatever agent framework you use.
-- The case set grew over five rounds, so 24 of the 50 cases appear in only one historical round.
+- The case set grew over five rounds, so 24 of the first 50 cases appear in only one historical round.
   Coverage is uneven by design: it accreted around failures.
-- **One rule is untested.** Source fidelity rule 3(b) says an intensifier inside an evaluative span
-  stays in the cleaned text and is quoted whole in the proposal. That rule exists because an earlier
-  version cut "remarkably" from "remarkably promising" and so softened a claim before the author had
-  decided. No case in this set exercises it: none pairs an intensifier with an evaluative span. The
-  rule is reasoned, not measured. If you extend the set, start there.
+- **One rule has a single case.** Source fidelity rule 3(b) says an intensifier inside an evaluative span
+  stays in the cleaned text and is quoted whole in the proposal. An earlier version cut "remarkably"
+  from "remarkably promising" and so softened a claim before the author had decided. Only
+  `rb-no-definitions-abstract` tests it. If you extend the set, start there.

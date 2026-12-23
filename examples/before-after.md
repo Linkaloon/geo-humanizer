@@ -14,13 +14,13 @@ The interesting cases are the ones where the skill changes nothing. A tool that 
 
 **After**
 
-> Hole EX-24-012 cut potassic alteration with abundant chalcopyrite from 40 to 210 m downhole. This zone is interpreted to potentially represent the main feeder structure of a porphyry system.
+> Hole EX-24-012 intersected potassic alteration with abundant chalcopyrite from 40 to 210 m downhole. This zone is interpreted to potentially represent the main feeder structure of a porphyry system.
 
-**Change log.** Cut "spectacular". Changed "intersected" to "cut", the same logging activity. Converted the company's interpretation to the passive.
+**Change log.** Cut "spectacular". Converted the company's interpretation to the passive.
 
 **Gap flagged.** No basis stated for the feeder interpretation.
 
-Note what survived. "Abundant" stayed, because it is a descriptive logging term rather than praise. "Potentially" stayed, because it sets the certainty of the claim. The depths, the minerals and the hole ID are untouched.
+Note what survived. "Intersected" stayed, because nothing was wrong with it. "Abundant" stayed, because it is a descriptive logging term rather than praise. "Potentially" stayed, because it sets the certainty of the claim. The depths, the minerals and the hole ID are untouched.
 
 ---
 
@@ -80,17 +80,15 @@ The two paragraphs make the same claim. Only 3b contradicts itself, and only 3b 
 
 **After**
 
-> unchanged.
+> The breccia is interpreted to be a diatreme, and true widths are estimated at 70% of core length. The 2011 percussion drilling is not considered reliable for estimating widths. The Company plans to drill three holes in June and is not treating the historical estimate as current mineral resources.
 
-**Status.** Not final until the proposed changes below are decided.
-
-**Proposed changes.** Three company judgments to the passive, each quoted: the interpretation, the true-width estimate, and the negated reliability judgment.
+**Change log.** Converted 3 company judgments to the passive.
 
 **Gap flagged.** No basis stated for the interpretation, the estimate, or the reliability judgment.
 
 The last sentence is the test. "Plans to drill" is a corporate action, not a geological judgment, so it stays with the company. "Is not treating the historical estimate as current mineral resources" is a reporting position, and the passive would broaden it into something the company did not say. Both keep their subject.
 
-This runs the shipped default, `propose`. Under `apply` the cleaned text reads "The breccia is interpreted to be a diatreme. True widths are estimated at 70% of core length. The 2011 percussion drilling is not considered reliable for estimating widths.", with the conversions in the change log. The last sentence stays with the Company either way.
+This runs the shipped default, `apply`. Under `propose` the cleaned text stays as written and the three conversions are listed as proposed changes for you to decide. The last sentence stays with the Company either way.
 
 ---
 
@@ -140,10 +138,32 @@ Rewriting this as "This intersection extends the Breccia Zone to 450 m along str
 
 **After**
 
-> The 1998 historical estimate of 1.2 Mt at 3.1 g/t Au is not being treated as a current mineral resource and a qualified person has not done sufficient work to classify it as such.
+> The 1998 historical estimate of 1.2 Mt at 3.1 g/t Au is not being treated as a current mineral resource and a qualified person has not done sufficient work to classify it as such. The target remains compelling.
 
 **Status.** Not final until the proposed changes below are decided.
 
 **Proposed change.** Delete "The target remains compelling." It states nothing a reader can check.
 
-Every instinct in a style guide says to shorten the first sentence and close on something stronger than a disclaimer. The skill will not do it. A caution stays attached to the claim it qualifies, at full length, even when that leaves the paragraph ending on a caveat.
+Every instinct in a style guide says to shorten the first sentence and close on something stronger than a disclaimer. The skill will not do it. A caution stays attached to the claim it qualifies, at full length, even when accepting the proposal would leave the paragraph ending on a caveat.
+
+---
+
+## 8. It can list the problems and change nothing
+
+**Before**
+
+> The breakthrough is clear: hole EX-26-060 intersected a world-class system. The Company interprets the breccia as a diatreme. Moreover, core was sawn in half and sampled at 2 m intervals.
+
+**Asked to audit**
+
+**Claims**
+
+1. "The breakthrough is clear:": an evaluation with no stated basis, staged as a colon reveal. Cut it and start at "Hole EX-26-060".
+2. "world-class system": an evaluation and an interpretation, neither with a stated basis. Delete "world-class", and state the basis for "system".
+3. "The Company interprets the breccia as a diatreme": a company is credited with a geological judgment, with no stated basis. Change to "The breccia is interpreted to be a diatreme", and state the basis.
+
+**Wording**
+
+4. "Moreover": padding. Cut it.
+
+There is no cleaned text and no score. The sampling sentence is not listed, because apart from "Moreover" nothing is wrong with it.

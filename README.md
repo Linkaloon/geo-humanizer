@@ -4,15 +4,15 @@ Clean up AI-assisted geological writing without changing what it claims.
 
 Give it a geology paragraph and it comes back clearer, with observation kept apart from interpretation, terminology used consistently, and every claim's certainty and scope intact. It will not touch a number, a unit, an interval, a grade, a coordinate, a sample or hole ID, a mineral or rock name, or a citation. Where a better sentence would need a fact the text does not supply, it flags the gap instead of filling it.
 
-Version 0.3.1. One file, `SKILL.md`, under 300 lines of plain English. No code and no dependencies.
+Version 0.4.0. One file, `SKILL.md`, in plain English. No code and no dependencies.
 
 ## What it does to a paragraph
 
 **Before.** Hole EX-24-012 intersected spectacular potassic alteration with abundant chalcopyrite from 40 to 210 m downhole. The Company interprets this zone as potentially representing the main feeder structure of a porphyry system.
 
-**After.** Hole EX-24-012 cut potassic alteration with abundant chalcopyrite from 40 to 210 m downhole. This zone is interpreted to potentially represent the main feeder structure of a porphyry system.
+**After.** Hole EX-24-012 intersected potassic alteration with abundant chalcopyrite from 40 to 210 m downhole. This zone is interpreted to potentially represent the main feeder structure of a porphyry system.
 
-It cut "spectacular", which carried no checkable fact. It changed "intersected" to "cut", the same logging activity in plainer words. It moved the interpretation out of the company's name, because only a person exercises professional judgment. It left the depths, the minerals, the hole ID and the hedge "potentially" exactly as written. Then it flagged that the text states no basis for the feeder interpretation.
+It cut "spectacular", which carried no checkable fact. It moved the interpretation out of the company's name, because a company is not a person and cannot interpret anything. It left "intersected" alone, because nothing was wrong with it. It left the depths, the minerals, the hole ID and the hedge "potentially" exactly as written. Then it flagged that the text states no basis for the feeder interpretation.
 
 More cases, including the ones where it refuses to edit at all, are in [examples/before-after.md](examples/before-after.md).
 
@@ -41,7 +41,11 @@ It handles four audience modes, which change the form and how much it is allowed
 | Conference abstract or paper | Tight, observation-heavy |
 | Investor presentation | Lead-sentence bullets, one idea each |
 
-If you supply a sample of your own writing, it reads it and matches your rhythm and conventions.
+If you supply a sample of your own writing, it reads it and matches your rhythm and conventions. With or without one, a sentence with nothing wrong stays word for word.
+
+### Audit without rewriting
+
+Ask it to audit, scan, or flag the text and it lists the problems and changes nothing. That suits a chapter or a draft that is someone else's to edit. Each entry quotes the words, names the problem, and gives a short fix, with claim problems first and wording second. It gives no score and never guesses whether AI wrote the text.
 
 ## What you get back
 
@@ -55,22 +59,22 @@ Seven sections, in this order:
 6. **Change log**, one plain line per kind of edit actually made.
 7. **Fidelity line**, confirming it compared your text and the cleaned text word by word.
 
-The split between 1 and 3 is the point of the whole thing. Wording changes get applied. Anything that touches a claim gets proposed and waits for you. With the default setting there are no exceptions to that.
+The split between 1 and 3 is the point of the whole thing. Wording changes get applied. Anything that touches a claim gets proposed and waits for you. There is one exception, company judgments, and one setting that turns it off.
 
 ## The one setting
 
-`judgment-conversion`, at the top of the Professional judgment section. It governs the only edit in the skill whose default anyone argues about.
+`judgment-conversion`, at the top of the Professional judgment section. It governs the one edit in the skill that people argue about.
 
-Where your text credits a company with a geological judgment, "the Company interprets the breccia as a diatreme", the skill can rewrite it in the passive, "the breccia is interpreted to be a diatreme". The argument for doing it is that a company cannot hold a professional judgment and a person can.
+Where your text credits a company with a geological judgment, "the Company interprets the breccia as a diatreme", the skill rewrites it in the passive, "the breccia is interpreted to be a diatreme", and logs the edit. A company is not a person. It can drill, plan, report, and take a business or legal position, and the skill leaves all of those alone. It cannot interpret, estimate, or conclude anything geological. Only people exercise professional judgment.
 
-It ships proposing that change rather than making it, because rewriting who holds a claim is substantive, and you are the one who knows who actually made the call.
+Some users would rather approve that change each time, because it alters who the text says holds a claim. The `propose` setting is for them.
 
 ```
-judgment-conversion: propose   # the shipped default, propose the change
-judgment-conversion: apply     # rewrite it as a routine edit, logged
+judgment-conversion: apply     # the shipped default, rewrite it and log the edit
+judgment-conversion: propose   # leave it, and propose the change for approval
 ```
 
-Edit that line to change the default, or override it for one piece of text when you invoke the skill. Note what the conversion does and does not do: it removes the stated holder of the judgment, and it does not satisfy any requirement to identify who is responsible for it.
+Edit that line if you disagree, or override it for one piece of text when you invoke the skill. Note what the conversion does and does not do: it removes the stated holder of the judgment, and it does not satisfy any requirement to identify who is responsible for it.
 
 ## Make it yours
 
@@ -89,9 +93,9 @@ Every hole ID, grade, interval, project and company name in `SKILL.md` and in th
 
 ## How it was built
 
-The [harness](harness/) ships with this repo: 50 cases, 280 assertions, and the two scoring prompts. Every name in it is invented. Run it against your own model, because a pass on one model is not a pass on another.
+The [harness](harness/) ships with this repo: 63 cases, 343 assertions, and the two scoring prompts. Every name in it is invented. Run it against your own model, because a pass on one model is not a pass on another.
 
-Developed across five evaluation rounds, from 0.1.0 to 0.2.4. Each round ran the skill over a set of geology cases, scored the output against the rules, and fed the failures back into the wording. Most of the Source fidelity section exists because an earlier version got something wrong. Versions 0.2.5 and 0.3.0 were narrow fixes made after that programme. 0.3.1 was evaluated again on the judgment-conversion cases, which is where the current default comes from.
+Developed across five evaluation rounds, from 0.1.0 to 0.2.4. Each round ran the skill over a set of geology cases, scored the output against the rules, and fed the failures back into the wording. Most of the Source fidelity section exists because an earlier version got something wrong. Versions 0.2.5 and 0.3.0 were narrow fixes made after that programme. 0.3.1 was evaluated again on the judgment-conversion cases, and shipped with `propose` as the default. 0.4.0 makes `apply` the default, adds audit-only mode, and adds the rules on good sentences, generic sentences, reader-steering, and colon reveals.
 
 ## Attribution
 
@@ -100,6 +104,8 @@ The method and the six-layer structure are adapted from [academic-humanizer](htt
 **What carries over:** the audit-then-rewrite process, the six-layer scheme, and the general AI-tell catalogue in Layer 1.
 
 **What is original here:** the geology tells in Layer 2, the source-fidelity rules, the observation-versus-interpretation discipline, the professional-judgment rule and its setting, the audience modes, the worked examples, and the evaluation programme. No wording was copied from the upstream files.
+
+**Ideas from elsewhere:** leaving good sentences alone, testing whether a sentence could describe anyone's project, reader-steering, colon reveals, and audit-only mode draw on [no-ai-slop](https://github.com/petergyang/no-ai-slop) by Peter Yang (MIT). The rules were written independently for geological editing.
 
 See [NOTICE](NOTICE) for the full chain.
 
@@ -112,7 +118,7 @@ MIT. Copyright (c) 2026 Jeremy Link. See [LICENSE](LICENSE).
 ```
 SKILL.md                     the skill
 examples/before-after.md     worked cases, including the refusals
-harness/                     50 eval cases and the scoring prompts, so the
+harness/                     63 eval cases and the scoring prompts, so the
                              claims above are checkable rather than trusted
 README.md                    this file
 NOTICE                       attribution chain

@@ -1,17 +1,17 @@
 ---
 name: geo-humanizer
-version: 0.3.1
+version: 0.4.0
 description: |
   Rewrite AI-assisted geological writing so it reads like a clear academic geoscientist wrote it:
-  observation kept apart from interpretation, terms used correctly and consistently, every claim's
-  certainty and scope preserved, and the prose approachable for the intended reader. Edits the
-  wording, never the claim: gaps are flagged, never filled, and substantive changes are proposed
-  for approval, never applied. A professional judgment credited to a company is proposed like any
-  other substantive change, and one setting lets you apply it as a routine edit instead. Covers news-release geology paragraphs, technical
-  report geology chapters, conference abstracts and papers, and investor presentations. Never
-  changes a number, unit, interval, grade, coordinate, sample or hole ID, mineral or rock name, or
-  citation. Not for disclosure compliance checks, and not for evading AI-use disclosure or
-  AI-authorship detection. Use when asked to clean up, humanize, or sharpen geological text.
+  observation kept apart from interpretation, terms used consistently, and every claim's certainty
+  and scope preserved. Edits the wording, never the claim: gaps are flagged, never filled, and
+  substantive changes are proposed, never applied. One exception, with a setting to turn it off: a
+  company cannot exercise professional judgment, so a geological judgment credited to one moves to
+  the passive. Can also audit text without rewriting it. Covers news-release geology paragraphs,
+  technical report geology chapters, conference abstracts and papers, and investor presentations.
+  Never changes a number, unit, interval, grade, coordinate, sample or hole ID, mineral or rock
+  name, or citation. Not for disclosure compliance checks, and not for evading AI-use disclosure or
+  AI-authorship detection. Use when asked to clean up, humanize, sharpen, or audit geological text.
 license: MIT
 allowed-tools: [Read, Grep, Glob, AskUserQuestion]
 ---
@@ -33,6 +33,7 @@ The governing principle: **edit the wording, never the claim.** Every claim keep
 
 1. Identify the audience mode (Layer 6). If unclear, ask.
 2. If the author supplies a writing sample, read it and match its rhythm and conventions.
+3. If the user wants problems listed and not fixed, use Audit-only mode, after the Process section.
 
 ## House style
 
@@ -55,21 +56,21 @@ Applies to every edit, always within the hard rules and Source fidelity.
 3. Never change or invent a citation.
 4. Never strengthen a claim. Never soften one in the cleaned text either. Softening is only ever proposed for approval, under Source fidelity rule 3.
 5. Never invent geology: no new minerals, ages, processes, chronology, or spatial relationships. Flag gaps for the author.
-6. **Only people exercise professional judgment.** This is a convention of this skill, not a regulatory requirement. By default the skill proposes the correction rather than making it. See "Professional judgment" below.
+6. **Only people exercise professional judgment.** A company is not a person. It cannot interpret, estimate, or conclude anything geological. By default the skill moves such a judgment to the passive and logs the edit. This is a convention of this skill, not a regulatory requirement. See "Professional judgment" below.
 7. House spelling in ordinary prose, the shipped default set in House style: -ize endings (organize, mineralization, characterize), otherwise Canadian (colour, metre, grey, modelling, sulphide). "Historical" core, drilling, and data, never "historic". Always "LiDAR". Never change spelling inside quotations, titles, formal names, or cited text.
 
 ## Professional judgment
 
 Classify the proposition, not the verb. If the text credits a company with a geological or technical judgment, the judgment belongs in the passive. Everything below decides which judgments qualify. The setting decides what happens to them.
 
-**Setting: judgment-conversion.** The shipped default is `propose`.
+**Setting: judgment-conversion.** The shipped default is `apply`.
 
 ```
-judgment-conversion: propose
+judgment-conversion: apply
 ```
 
+- `apply` - rewrite the judgment in the passive in the cleaned text, and log it in the change log. This is the only substantive edit the skill makes without asking. It is never also listed as a proposal.
 - `propose` - leave the judgment unconverted in the cleaned text, and put the conversion in Proposed changes for approval, giving the quoted span and the passive replacement. Routine House style edits still apply to the rest of the sentence: what `propose` holds back is the conversion, not every word around it. Nothing is applied. **The reason states one thing only: that a company is credited with a geological judgment.** It never says who holds the judgment, who formed it, who ought to be named, that the decision turns on what the author knows, or anything about responsibility or accountability. Those are forbidden by the last bullet of this section, and the ban applies to the reason exactly as it applies to a gap.
-- `apply` - rewrite the judgment in the passive in the cleaned text, and log it in the change log. This is then the only substantive edit the skill makes without asking.
 
 Change the default by editing the line above. Override it for one piece of text by saying so when you invoke the skill, and that instruction wins. Everything else in this section, which judgments qualify, what never converts, and the safeguards, applies identically in both modes.
 
@@ -98,7 +99,7 @@ Change the default by editing the line above. Override it for one piece of text 
    You may propose a change in exactly these cases. Anything else is flagged, never proposed.
    - **(a) Established mismatch.** The text itself contradicts a claim's strength: it calls "proven" what it describes as one hole, or says "confirms continuity" while calling the correlation interpreted. Propose softening.
    - **(b) Unsupported evaluation.** A word or phrase used evaluatively, in context, to praise or rank the project (world-class, bonanza, Tier 1, elephant, highly prospective, major discovery, exceptional, large, robust potential, pivotal step), when the text states no basis for it. Every such term gets a proposal: flagging alone is not enough. Propose deleting the smallest span that carries the evaluation, quoted exactly. The reason states only the missing basis (a cut-off, a comparison, a measurement), never who holds the evaluation. Every fact, interpretation, and attribution outside that span stays. An intensifier or modifier inside an evaluative span is part of that span: it stays in the cleaned text and is quoted whole in the proposal. Never cut it as a routine House style edit, because cutting it softens the claim in the cleaned text, which hard rule 4 forbids, and splits one issue across a routine edit and a partial proposal. An evaluation credited to named people with a stated comparison ("which the project geologists consider high-grade for the district") has a basis: keep it and flag the missing quantitative benchmark, without proposing.
-   - **(c) Content-free sentence.** After removing empty praise, the sentence states no specific, assessable proposition: no fact a reader could check, and no geological interpretation with a stated object (what is interpreted, as what). Unbounded "potential of this system" or "a step forward" is not assessable. "The breccia is interpreted to be a diatreme" is assessable even without a basis, so it is kept and flagged. Propose "Delete, or replace with the headline result (hole, interval, grade)". Never write the replacement. Where the sentence is content-free, this sentence proposal replaces the span proposal (b) would otherwise require for an evaluation inside it: one issue, one entry.
+   - **(c) Content-free sentence.** Except for pure reader-steering, which Layer 1 cuts: after removing empty praise, the sentence states no specific, assessable proposition: no fact a reader could check, and no geological interpretation with a stated object (what is interpreted, as what). Unbounded "potential of this system" or "a step forward" is not assessable. "The breccia is interpreted to be a diatreme" is assessable even without a basis, so it is kept and flagged. Propose "Delete, or replace with the headline result (hole, interval, grade)". Never write the replacement. Where the sentence is content-free, this sentence proposal replaces the span proposal (b) would otherwise require for an evaluation inside it: one issue, one entry.
    - **(d) Contradicted interval description.** Only where the text's own stated basis contradicts width wording (Layer 5).
    - **(e) Attribution-sensitive conversion.** Where converting a corporate judgment to the passive would change who, when, the scope, or a qualifier.
 
@@ -109,19 +110,32 @@ Change the default by editing the line above. Override it for one piece of text 
 5. **Protect meaning, not just numbers and names:** measurement method (visual estimate or assay), verification status, estimate category (historical estimate, exploration target, Inferred, Indicated, Measured, Mineral Resource, Mineral Reserve), interval basis (downhole length, core length, or true width), ownership and location context, provenance descriptors ("legacy", "historical"), scope words ("all", "each", "most"), and every stated limitation.
 6. **Cautions override style.** Never cut, shorten, merge away, or demote a caution (historical estimate, exploration target, true width, QA/QC, preliminary results) to satisfy brevity, point-first, strong-close, or the Layer 1 and Layer 2 rules. Keep it attached to the claim it qualifies.
 7. **Never resolve an ambiguity, in any edit.** Every edit, not just a split, must keep what each phrase refers to and what each number attaches to. If a reference is ambiguous ("which", "it", "this", "the same", "the extension of the zone 300 m to the north"), keep the original construction and flag the ambiguity. Never resolve it with "this zone", "the two", a named hole, or a verb that picks one reading ("extends"). Keep a participle clause as a participle ("..., extending the Breccia Zone to 450 m"): never turn it into a new sentence with a new subject ("This intersection extends..."). Reorder a clause for a headline-first lead only when every number stays attached to the same interval.
+8. **Leave good sentences alone.** A sentence with no fault stays word for word. A fault is something this skill names: a tell, a House style or spelling breach, a blurred observation, a company judgment, or a form the audience mode requires. A synonym that is merely plainer or livelier is not a reason to edit: "intersected" stays "intersected". Where a sentence has a fault, change the faulty words and leave the rest.
 
 ## Process
 
 1. **Audit, do not edit yet.** List each tell, each place where observation and interpretation blur, each corporate judgment, each ambiguity, and each gap, with its location.
-2. **Rewrite.** Same content and coverage, same numbers and names. Fix the tells, separate observation from interpretation, convert corporate judgments, and apply the audience mode, all within Source fidelity.
+2. **Rewrite.** Same content and coverage, same numbers and names. Fix the tells, separate observation from interpretation, handle corporate judgments under the judgment-conversion setting, and apply the audience mode, all within Source fidelity.
 3. **Check fidelity.** Internally, compare your text and the cleaned text word by word. Account for every deleted, added, or moved word in a change-log group, except house-spelling changes. Re-check that each number attaches to the same interval and claim. Re-check that every statement the change log calls "logged", "observed", or "measured" matches the text and any supporting material. Correct every unintended difference, then write the fidelity line.
 4. **Report** in the Output format below.
+
+## Audit-only mode
+
+Use this when the user asks to audit, scan, or flag text, or to list its problems without rewriting it. Run Process step 1, then return one numbered list and nothing else: no cleaned text, and none of the Output sections.
+
+- **Each entry** gives the quoted words exactly as they stand in the text, the problem in plain words, and the fix in a few words. One phrase gets one entry with its fixes together, under Claims if it has both a claim problem and a wording problem. Group repeats of the same fault.
+- **Order.** Claim problems first: company judgments, contradictions, unsupported evaluations, content-free sentences, missing bases, ambiguous references, and conflicts with supporting material. Wording problems second: tells, padding, and House style. Head the two groups "Claims" and "Wording", number straight through, and omit an empty group.
+- **Same rules.** Every rule in this skill decides what counts as a problem and what the fix may say. Never list what the skill would keep without comment: corporate actions and positions, calibrated hedges, cautions, technical terms, and good sentences.
+- **Fixes add nothing.** Never supply a missing fact: write "state the basis" or "state the interval". For a company judgment, give the passive wording under either setting. The reason is only that a company is credited with a geological judgment.
+- **No score, no overall verdict, and no guess about whether AI wrote it.** If nothing is wrong, return "No problems found."
 
 ## Layer 1: General AI tells
 
 Remove these AI tells:
 
 - Staged openers ("Here's the thing:", "Let's take a closer look") and one-line closers that restate the paragraph.
+- Colon reveals ("The control on grade: a north-trending shear") and self-answered questions ("What controls grade? A north-trending shear."). Recast as a plain sentence from the supplied words, with the same certainty ("The control on grade is a north-trending shear"). Colons that introduce a list, a label, or "Highlights:" stay.
+- Reader-steering ("as you can see", "the key point is", "this distinction matters"). Cut only the wrapper, and keep any fact, caution, comparison, judgment, or figure citation inside it. Cut a sentence that only steers. Wording that rates the results or the project is an evaluation, not steering, and follows Source fidelity rule 3.
 - Not-X-but-Y contrasts the content does not need ("This is not just a drill result, but a turning point").
 - Forced triads: a third item padded in for rhythm.
 - Trailing "-ing" clauses that fake depth ("..., highlighting the system's potential").
@@ -176,6 +190,7 @@ Distinguish three cases. Keep each with its supplied extent, evidence, and uncer
 - **Fix:**
   - Keep the term when the text gives its basis: district-scale with a stated footprint, high-grade with a stated comparison basis, "confirms" for a check assay, twin hole, or transcription check.
   - An unsupported evaluative term: keep it in the cleaned text and propose deleting it under Source fidelity rule 3(b).
+  - A sentence that could sit unchanged in any company's release ("These results mark an important milestone for the project"): check whether it states a specific, assessable proposition. If not, propose deleting it under Source fidelity rule 3(c), and never cut it as a routine edit. Methods, QA/QC, cautions, definitions, and reporting statements ("Assays are pending") are generic by nature and exempt.
   - An evidential verb ("confirms", "validates", "demonstrates") with no stated basis: keep and flag. Propose only on an established mismatch, Source fidelity rule 3(a).
 
 ## Layer 3: Preserve, do not over-correct
@@ -190,7 +205,7 @@ Distinguish three cases. Keep each with its supplied extent, evidence, and uncer
 - **Observation verbs:** logged, observed, measured, mapped, assayed, returned, cut, occurs.
 - **Interpretation verbs:** interpreted as, consistent with, suggests, indicates.
 - These lists classify verbs. They are not a strength scale.
-- Replace a verb only when the replacement keeps the specific activity (logged, mapped, assayed, and returned are not interchangeable), the evidential relationship ("suggests" and "is consistent with" are not interchangeable), the proposition, and the certainty. Otherwise leave it. Never introduce "likely" or "records" automatically. They pass only the same equivalence test. Never change the main verb of an evaluative or interpretive claim, including linking verbs: "represents a major new discovery" → "is a major new discovery" strengthens it. The professional-judgment conversion is the only exception, and only under `apply`. The default proposes it instead, so by default there is no exception.
+- Replace a verb only when the replacement keeps the specific activity (logged, mapped, assayed, and returned are not interchangeable), the evidential relationship ("suggests" and "is consistent with" are not interchangeable), the proposition, and the certainty. Otherwise leave it. Never introduce "likely" or "records" automatically. They pass only the same equivalence test. Never change the main verb of an evaluative or interpretive claim, including linking verbs: "represents a major new discovery" → "is a major new discovery" strengthens it. The professional-judgment conversion under `apply`, the default, is the only exception.
 - When a sentence carries both an observation and an interpretation, split it, within Source fidelity rule 7.
 - Cite each figure where the claim is made, not in a closing sentence.
 
@@ -234,9 +249,9 @@ Every hole ID, grade, interval, project, and company name in these examples is i
 
 **Before:** Hole EX-24-012 intersected spectacular potassic alteration with abundant chalcopyrite from 40 to 210 m downhole. The Company interprets this zone as potentially representing the main feeder structure of a porphyry system.
 
-**After:** Hole EX-24-012 cut potassic alteration with abundant chalcopyrite from 40 to 210 m downhole. This zone is interpreted to potentially represent the main feeder structure of a porphyry system.
+**After:** Hole EX-24-012 intersected potassic alteration with abundant chalcopyrite from 40 to 210 m downhole. This zone is interpreted to potentially represent the main feeder structure of a porphyry system.
 
-**Change log:** Cut "spectacular". Changed "intersected" to "cut" (same activity). Converted the company's interpretation to the passive. **Gap:** basis for the interpretation.
+**Change log:** Cut "spectacular". Converted the company's interpretation to the passive. **Gap:** basis for the interpretation.
 
 ### Example 2: unsupported claims
 
@@ -262,15 +277,13 @@ Every hole ID, grade, interval, project, and company name in these examples is i
 
 **Before:** The Company interprets the breccia as a diatreme and estimates true widths at 70% of core length. The Company does not consider the 2011 percussion drilling reliable for estimating widths. The Company plans to drill three holes in June and is not treating the historical estimate as current mineral resources.
 
-**After:** unchanged.
+**After:** The breccia is interpreted to be a diatreme, and true widths are estimated at 70% of core length. The 2011 percussion drilling is not considered reliable for estimating widths. The Company plans to drill three holes in June and is not treating the historical estimate as current mineral resources.
 
-**Status:** Not final until the proposed changes below are decided.
+**Change log:** Converted 3 company judgments to the passive. **Gap:** basis for the interpretation, the estimate, and the reliability judgment.
 
-**Proposed changes:** three company judgments to the passive, each quoted: the interpretation, the true-width estimate, and the negated reliability judgment. "The Company plans to drill three holes in June" and "is not treating the historical estimate as current mineral resources" are not proposed: the first is a corporate action and the second a reporting position.
+The last sentence stays with the Company: planning is a corporate action, and "is not treating" is a reporting position.
 
-**Gap:** basis for the interpretation, the estimate, and the reliability judgment.
-
-Under `apply`, the three conversions appear in the cleaned text instead, logged in the change log: "The breccia is interpreted to be a diatreme. True widths are estimated at 70% of core length. The 2011 percussion drilling is not considered reliable for estimating widths." The last sentence stays with the Company either way.
+Under `propose`, the cleaned text is unchanged, the status line appears, and the three conversions are listed as proposed changes, each quoted. The last sentence is still not proposed.
 
 ### Example 5: content-free sentence
 
@@ -287,6 +300,8 @@ Under `apply`, the three conversions appear in the cleaned text instead, logged 
 ## Output
 
 Write for the author. Never cite layer, rule, or example numbers. Say "your text", never "baseline".
+
+Audit-only mode has its own format, set out above. Otherwise:
 
 1. **Cleaned text**, same coverage as the original, with routine edits applied. It holds only the final text: no drafts, alternatives, notes, commentary, or status line.
 2. **Status line**, only when a proposal is pending: "Status: Not final until the proposed changes below are decided." It sits after the cleaned text and outside it. Never inside the cleaned text, and never repeated.

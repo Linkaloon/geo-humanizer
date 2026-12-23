@@ -6,7 +6,7 @@ instead of editing the text, and the run is worthless. Keeping both copies in on
 does not achieve the separation either: agents list the directory and find the sibling file.
 
 Writes:
-  runner-cases/<id>.json   id, mode, tags, input, supporting   (no `expect`)
+  runner-cases/<id>.json   id, mode, task, setting, input, supporting   (no `expect` or `tags`)
   rubric/<id>.json         the whole case, including `expect`
 
 Point the runner at runner-cases/ and never at rubric/.
@@ -21,7 +21,7 @@ CASES = os.path.join(HERE, "cases.json")
 RUNNER_DIR = os.path.join(HERE, "runner-cases")
 RUBRIC_DIR = os.path.join(HERE, "rubric")
 
-RUNNER_KEYS = ("id", "mode", "tags", "input", "supporting")
+RUNNER_KEYS = ("id", "mode", "task", "setting", "input", "supporting")
 
 
 def main():

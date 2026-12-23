@@ -7,11 +7,12 @@ the thing being measured. Produce it and stop.
 
 1. Read the skill in full: `the skill file (`SKILL.md`)`.
 2. Read the case file whose path you are given. It contains `id`, `mode`, `input` and sometimes
-   `supporting`. That file and the skill are the only two files you read.
-3. Set the `judgment-conversion` setting to the mode named in your instructions, overriding the
-   value written in the skill file. Everything else in the skill applies as written.
+   `supporting`, `task` and `setting`. That file and the skill are the only two files you read.
+3. If the case has a `setting`, use it as the `judgment-conversion` setting. Otherwise use the value
+   written in the skill file. Everything else in the skill applies as written.
 4. Apply the skill to `input`, in the audience mode given by the case's `mode` field, and produce
-   the seven output sections the skill's Output section specifies, in that order.
+   the seven output sections the skill's Output section specifies, in that order. If the case has
+   `task: audit`, the user asked for an audit without a rewrite: produce the audit-only output instead.
 
 ## Rules for this run
 
@@ -27,7 +28,8 @@ the thing being measured. Produce it and stop.
 
 ## Output
 
-Call StructuredOutput once, with the seven sections as separate fields.
+Call StructuredOutput once, with the seven sections as separate fields. For an audit case, return the
+audit output as one block of text instead.
 
 - `cleaned_text` holds the final text only. No status line inside it.
 - `status_line` holds the status line when a proposal is pending, and "None." when none is. Never
